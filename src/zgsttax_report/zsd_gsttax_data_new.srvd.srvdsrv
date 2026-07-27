@@ -1,0 +1,4 @@
+@EndUserText.label: 'Gst tax report'
+define service Zsd_gsttax_data_new {
+  expose ZC_GSTTAX_DATA_NEW;
+}

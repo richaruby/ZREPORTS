@@ -1,0 +1,4 @@
+@EndUserText.label: 'MIRO GST TAX DATA'
+define service ZSD_MIRO_GSTTAX_DATA {
+  expose ZI_MIRO_GSTTAXDATA;
+}

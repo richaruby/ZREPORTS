@@ -1,0 +1,4 @@
+@EndUserText.label: 'Gst Docuent conditions'
+define service Zsd_gst_doc_cond {
+  expose ZC_GSTTAX_DATA_NEW;
+}

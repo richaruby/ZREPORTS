@@ -1,0 +1,23 @@
+managed implementation in class zbp_c_gst_doc_cond unique;
+strict ( 2 );
+
+define behavior for ZC_GST_DOC_COND //alias <alias_name>
+persistent table zgst_doc_cond
+lock master
+authorization master ( instance )
+//etag master <field_name>
+late numbering
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) Srno;
+
+  mapping for zc_gst_doc_cond
+    {
+      txt2    = txt2;
+      Ktosl   = Ktosl;
+      koart   = koart;
+      col     = col;
+    }
+}

@@ -1,0 +1,115 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'GST Tax Report',
+    typeNamePlural: 'GST Tax Report'
+  }
+annotate entity ZC_ROOT_GSTTAX_DATA with
+{
+
+
+  @UI.facet: [
+
+  {
+      id : 'Header',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'GST Tax Report',
+      position: 10
+   }
+
+  ]
+
+  @UI.lineItem:       [{ position: 10, importance: #HIGH }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  CompanyCode;
+
+  @UI.lineItem:       [{ position: 20, importance: #HIGH }]
+  @UI.selectionField: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  AccountingDocument;
+
+  @UI.lineItem:       [{ position: 30 }]
+  @UI.selectionField: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  FiscalYear;
+
+  @UI.lineItem:       [{ position: 40 }]
+  @UI.selectionField: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  BusinessPlace;
+
+  @UI.lineItem:       [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  DocHeaderText;
+
+  @UI.lineItem:       [{ position: 60 }]
+  @UI.selectionField: [{ position: 60 }]
+  @UI.identification: [{ position: 60 }]
+  JournalEntryDate;
+
+  @UI.lineItem:       [{ position: 70 }]
+  @UI.selectionField: [{ position: 70 }]
+  @UI.identification: [{ position: 70 }]
+  JournalEntryType;
+
+  @UI.lineItem:       [{ position: 80 }]
+  @UI.selectionField: [{ position: 80 }]
+  @UI.identification: [{ position: 80 }]
+  PostingDate;
+
+  @UI.lineItem:       [{ position: 90 }]
+  @UI.identification: [{ position: 90 }]
+  Reference;
+
+  @UI.lineItem:       [{ position: 100 }]
+  @UI.selectionField: [{ position: 100 }]
+  @UI.identification: [{ position: 100 }]
+  Product;
+
+  @UI.lineItem:       [{ position: 110 }]
+  @UI.identification: [{ position: 110 }]
+  HSN;
+
+  @UI.lineItem:       [{ position: 120 }]
+  @UI.selectionField: [{ position: 120 }]
+  @UI.identification: [{ position: 120 }]
+  Supplier;
+
+  @UI.lineItem:       [{ position: 130 }]
+  @UI.identification: [{ position: 130 }]
+  GST_NO;
+
+  @UI.lineItem:       [{ position: 140 }]
+  @UI.identification: [{ position: 140 }]
+  VendorAmount;
+
+  @UI.lineItem:       [{ position: 150 }]
+  @UI.identification: [{ position: 150 }]
+  RoundoffAmt;
+
+  @UI.lineItem:       [{ position: 160 }]
+  @UI.identification: [{ position: 160 }]
+  Inventory_PurchaseAmt;
+
+  @UI.lineItem:       [{ position: 170 }]
+  @UI.identification: [{ position: 170 }]
+  FreightAmt;
+
+  @UI.lineItem:       [{ position: 180 }]
+  @UI.identification: [{ position: 180 }]
+  CGSTTaxAmt;
+
+  @UI.lineItem:       [{ position: 190 }]
+  @UI.identification: [{ position: 190 }]
+  SGSTTaxAmt;
+
+  @UI.lineItem:       [{ position: 200 }]
+  @UI.identification: [{ position: 200 }]
+  IGSTTaxAmt;
+
+  @UI.lineItem:       [{ position: 210 }]
+  @UI.identification: [{ position: 210 }]  
+  CustomAmt;
+
+}

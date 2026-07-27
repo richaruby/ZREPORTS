@@ -1,0 +1,37 @@
+managed implementation in class zbp_c_gsttax_data_new unique;
+strict ( 2 );
+
+define behavior for ZC_GSTTAX_DATA_NEW //alias <alias_name>
+persistent table zc_gsttax_data_new
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) CompanyCode, FiscalYear, AccountingDocument, TaxItem,
+  Branch,
+  AccountingDocumentCreationDate,
+  AccountingDocumentType,
+  PostingDate,
+  AccountingDocumentHeaderText,
+  DocumentReferenceID,
+  TaxCode,
+  TaxBaseAmountInCoCodeCrcy,
+  CompanyCodeCurrency,
+  TaxAmountInCoCodeCrcy,
+  TransactionTypeDetermination,
+  Material,
+  ReferenceDocumentItem,
+  Supplier,
+  AccountingDocCreatedByUser,
+  CreationDate,
+  Plant,
+  AccountingDocumentType_a,
+  ProfitCenter,
+  PurchasingDocument,
+  PurchasingDocumentItem,
+  ReferenceDocument;
+
+}

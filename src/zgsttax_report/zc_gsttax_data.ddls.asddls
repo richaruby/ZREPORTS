@@ -1,0 +1,122 @@
+@AbapCatalog.sqlViewName: 'ZC_GSTTAX_DATA1'
+@AbapCatalog.compiler.compareFilter: true
+@AccessControl.authorizationCheck: #CHECK
+@Metadata.allowExtensions: true
+@EndUserText.label: 'GST Purchase Journal Entry Overview'
+@Metadata.ignorePropagatedAnnotations: true
+
+@ObjectModel.usageType:{
+    serviceQuality: #X,
+    sizeCategory: #S,
+    dataClass: #MIXED }
+
+define view ZC_GSTTAX_DATA
+  as select from    I_JournalEntry             as JE
+    inner join      I_JournalEntryItem         as JI   on  JE.AccountingDocument = JI.AccountingDocument
+                                                       and JE.CompanyCode        = JI.CompanyCode
+                                                       and JE.FiscalYear         = JI.FiscalYear
+                                                       and JI.Ledger             = '0L'
+
+    left outer join I_Supplier                 as Supp on JI.Supplier = Supp.Supplier
+
+    left outer join I_ProductTaxClassification as PTC  on  JI.Product  = PTC.Product
+                                                       and PTC.Country = 'IN'                                                           
+
+{
+  key JE.CompanyCode,
+  key JE.AccountingDocument,
+  key JE.FiscalYear,
+      JE.Branch                         as BusinessPlace,
+      JE.AccountingDocumentHeaderText   as DocHeaderText,
+      JE.AccountingDocumentCreationDate as JournalEntryDate,
+      JE.AccountingDocumentType         as JournalEntryType,
+      JE.PostingDate,
+      JE.AlternativeReferenceDocument   as Reference,
+      JI.Product,
+      PTC.TaxClassification1            as HSN,
+      JI.Supplier,
+      Supp.TaxNumber1                   as GST_NO,
+
+      JI.CompanyCodeCurrency,
+
+
+      sum(
+       case
+         when JI.TransactionTypeDetermination = 'KBS' and JI.FinancialAccountType = 'K'
+         then JI.AmountInCompanyCodeCurrency
+         else 0
+       end
+       )                                as VendorAmount,
+
+      sum(
+        case
+          when JI.TransactionTypeDetermination = 'KBS' and JI.FinancialAccountType = 'S'
+          then JI.AmountInCompanyCodeCurrency
+          else 0
+        end
+      )                                 as RoundoffAmt,
+
+      sum(
+        case
+          when ( JI.TransactionTypeDetermination = 'WRX' and  JI.FinancialAccountType = 'S' ) or ( JI.TransactionTypeDetermination = 'BSX' or JI.FinancialAccountType = 'M' )
+          then JI.AmountInCompanyCodeCurrency
+          else 0
+        end
+      )                                 as Inventory_PurchaseAmt,
+
+      sum(
+        case
+          when JI.TransactionTypeDetermination = 'FR1' and JI.FinancialAccountType = 'S'
+          then JI.AmountInCompanyCodeCurrency
+          else 0
+        end
+      )                                 as FreightAmt,
+
+      sum(
+        case
+          when JI.TransactionTypeDetermination = 'JIC' and JI.FinancialAccountType = 'S'
+          then JI.AmountInCompanyCodeCurrency
+          else 0
+        end
+      )                                 as CGSTTaxAmt,
+
+      sum(
+        case
+          when JI.TransactionTypeDetermination = 'JIS' and JI.FinancialAccountType = 'S'
+          then JI.AmountInCompanyCodeCurrency
+          else 0
+        end
+      )                                 as SGSTTaxAmt,
+
+      sum(
+        case
+          when JI.TransactionTypeDetermination = 'JII' and JI.FinancialAccountType = 'S'
+          then JI.AmountInCompanyCodeCurrency
+          else 0
+        end
+      )                                 as IGSTTaxAmt,
+      
+      sum(
+        case
+          when JI.TransactionTypeDetermination = 'FR3' and JI.FinancialAccountType = 'S'
+          then JI.AmountInCompanyCodeCurrency
+          else 0
+        end
+      )                                 as CustomAmt      
+
+}
+group by
+  JE.CompanyCode,
+  JE.AccountingDocument,
+  JE.FiscalYear,
+  JE.Branch,
+  JE.AccountingDocumentHeaderText,
+  JE.AccountingDocumentCreationDate,
+  JE.AccountingDocumentType,
+  JE.PostingDate,
+  JE.AlternativeReferenceDocument,
+  JI.Product,
+  JI.Supplier,
+  JI.CompanyCodeCurrency,
+  PTC.TaxClassification1,
+  Supp.TaxNumber1

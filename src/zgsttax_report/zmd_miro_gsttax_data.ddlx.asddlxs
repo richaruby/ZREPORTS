@@ -1,0 +1,321 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Purchase-GST Tax Report',
+  typeNamePlural: 'Purchase-GST Tax Report',
+  title: { type: #STANDARD, value: 'AccountingDocument' },
+  description: { type: #STANDARD, value: 'AccountingDocumentItem' }
+}
+annotate entity ZI_MIRO_GSTTAXDATA with
+{
+
+  @UI.facet: [{
+    id: 'Header',
+    purpose: #STANDARD,
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Purchase-GST Tax Report',
+    position: 10
+  }]
+
+  @UI.lineItem:       [{ position: 10, importance: #HIGH }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  CompanyCode;
+  
+  //  @UI.lineItem:       [{ position: 20, importance: #HIGH }]
+  //  @UI.selectionField: [{ position: 20 }]
+  //  @UI.identification: [{ position: 20 }]
+  //  @UI.hidden: true
+  //  Branch;
+
+  @UI.lineItem:       [{ position: 30, importance: #HIGH }]
+  @UI.selectionField: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  AccountingDocument;
+
+  @UI.lineItem:       [{ position: 40, importance: #HIGH }]
+  @UI.selectionField: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  DocumentDate;
+
+  @UI.lineItem:       [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  FiscalYear;
+
+  @UI.lineItem:       [{ position: 60 }]
+  @UI.identification: [{ position: 60 }]
+  PostingDate;
+
+  @EndUserText.label: 'Month'
+  @UI.lineItem:       [{ position: 70 }]
+  @UI.identification: [{ position: 70 }]
+  Month1;
+
+  //  @UI.lineItem:       [{ position: 70 }]
+  //  @UI.identification: [{ position: 70 }]
+  //  @UI.hidden: true
+  //  AccountingDocumentItem;
+  
+  @UI.lineItem:       [{ position: 90 }]
+  @UI.identification: [{ position: 90 }]
+  VoucherType;
+
+  @UI.lineItem:       [{ position: 100 }]
+  @UI.identification: [{ position: 100 }]
+  ReferenceDoc;
+
+  @UI.lineItem:       [{ position: 110 }]
+  @UI.identification: [{ position: 110 }]
+  AccountingDocumentHeaderText;
+
+  @UI.lineItem:       [{ position: 120 }]
+  @UI.identification: [{ position: 120 }]
+  DocumentReferenceID;
+
+  @EndUserText.label: 'Supplier Invoice Number'
+  @UI.lineItem:       [{ position: 130 }]
+  @UI.identification: [{ position: 130 }]
+  SupplierInvoiceNumber;
+
+  @EndUserText.label: 'Supplier Invoice Date'
+  @UI.lineItem:       [{ position: 140 }]
+  @UI.identification: [{ position: 140 }]
+  SupplierInvoiceDate;
+
+  @UI.lineItem:       [{ position: 150 }]
+  @UI.identification: [{ position: 150 }]
+  TaxCode;
+
+  @UI.lineItem:       [{ position: 160 }]
+  @UI.identification: [{ position: 160 }]
+  TaxCodeName;
+
+  @UI.lineItem:       [{ position: 170 }]
+  @UI.identification: [{ position: 170 }]
+  TaxBaseAmount;
+
+  @UI.lineItem:       [{ position: 180 }]
+  @UI.identification: [{ position: 180 }]
+  IGSTTaxAmt;
+
+  @UI.lineItem:       [{ position: 190 }]
+  @UI.identification: [{ position: 190 }]
+  CGSTTaxAmt;
+
+  @UI.lineItem:       [{ position: 200 }]
+  @UI.identification: [{ position: 200 }]
+  SGSTTaxAmt;
+
+  @UI.lineItem:       [{ position: 210 }]
+  @UI.identification: [{ position: 210 }]
+  RCM_IGST;
+
+  @UI.lineItem:       [{ position: 220 }]
+  @UI.identification: [{ position: 220 }]
+  RCM_CGST;
+
+  @UI.lineItem:       [{ position: 230 }]
+  @UI.identification: [{ position: 230 }]
+  RCM_SGST;
+
+  @UI.lineItem:       [{ position: 240 }]
+  @UI.identification: [{ position: 240 }]
+  Ineligible_IGST;
+
+  @UI.lineItem:       [{ position: 250 }]
+  @UI.identification: [{ position: 250 }]
+  Ineligible_CGST;
+
+  @UI.lineItem:       [{ position: 260 }]
+  @UI.identification: [{ position: 260 }]
+  Ineligible_SGST;
+
+  @EndUserText.label: 'Packing'
+  @UI.lineItem:       [{ position: 270 }]
+  @UI.identification: [{ position: 270 }]
+  Packing;
+
+  @EndUserText.label: 'Freight Amount'
+  @UI.lineItem:       [{ position: 280 }]
+  @UI.identification: [{ position: 280 }]
+  FreightAmt;
+
+  @EndUserText.label: 'Unplanned Cost'
+  @UI.lineItem:       [{ position: 290 }]
+  @UI.identification: [{ position: 290 }]
+  UnplannedCost;
+
+  @EndUserText.label: 'Roundoff Amount'
+  @UI.lineItem:       [{ position: 300 }]
+  @UI.identification: [{ position: 300 }]
+  RoundoffAmt;
+
+  @EndUserText.label: 'Discount'
+  @UI.lineItem:       [{ position: 310 }]
+  @UI.identification: [{ position: 310 }]
+  Discount;
+
+  @UI.lineItem:       [{ position: 320 }]
+  @UI.identification: [{ position: 320 }]
+  Total_Excl_ITC;
+
+  @UI.lineItem:       [{ position: 330 }]
+  @UI.identification: [{ position: 330 }]
+  Total_Reverse;
+
+  @UI.lineItem:       [{ position: 340 }]
+  @UI.identification: [{ position: 340 }]
+  Total_Ineligible_ITC;
+
+  @EndUserText.label: 'Withholding Tax Basic Value'
+  @UI.lineItem:       [{ position: 350 }]
+  @UI.identification: [{ position: 350 }]
+  WT_TaxBasicValue;
+
+  @EndUserText.label: 'WT Section Code'
+  @UI.lineItem:       [{ position: 360 }]
+  @UI.identification: [{ position: 360 }]
+  WT_SectionCode;
+
+  @EndUserText.label: 'Withholding Tax Value'
+  @UI.lineItem:       [{ position: 370 }]
+  @UI.identification: [{ position: 370 }]
+  WT_TaxValue;
+
+  @UI.lineItem:       [{ position: 380 }]
+  @UI.identification: [{ position: 380 }]
+  NetAmount;
+
+  @UI.lineItem:       [{ position: 390 }]
+  @UI.identification: [{ position: 390 }]
+  TaxLedgerNo;
+
+  @UI.lineItem:       [{ position: 400 }]
+  @UI.identification: [{ position: 400 }]
+  TaxLedgerName;
+
+  @UI.lineItem:       [{ position: 410 }]
+  @UI.identification: [{ position: 410 }]
+  TaxAmount;
+
+  @UI.lineItem:       [{ position: 420 }]
+  @UI.identification: [{ position: 420 }]
+  @UI.hidden: true
+  CompanyCodeCurrency;
+
+  @UI.lineItem:       [{ position: 430 }]
+  @UI.selectionField: [{ position: 50 }]
+  @UI.identification: [{ position: 430 }]
+  BusinessPlace;
+
+  @UI.lineItem:       [{ position: 440 }]
+  @UI.identification: [{ position: 440 }]
+  BusinessPlaceDescription;
+
+  //  @UI.lineItem:       [{ position: 450 }]
+  //  @UI.identification: [{ position: 450 }]
+  //  @UI.hidden: true
+  //  Material;
+
+  @UI.lineItem:       [{ position: 460 }]
+  @UI.identification: [{ position: 460 }]
+  Plant;
+
+  @UI.lineItem:       [{ position: 470 }]
+  @UI.identification: [{ position: 470 }]
+  ProductNumber;
+
+  @UI.lineItem:       [{ position: 480 }]
+  @UI.identification: [{ position: 480 }]
+  ProductName;
+
+  @UI.lineItem:       [{ position: 490 }]
+  @UI.identification: [{ position: 490 }]
+  HSN_SAC;
+
+  @UI.lineItem:       [{ position: 500 }]
+  @UI.identification: [{ position: 500 }]
+  ItemText;
+
+  @UI.lineItem:       [{ position: 510 }]
+  @UI.identification: [{ position: 510 }]
+  ProfitCenter;
+
+  @UI.lineItem:       [{ position: 520 }]
+  @UI.identification: [{ position: 520 }]
+  PurchasingDocument;
+
+  @UI.lineItem:       [{ position: 530 }]
+  @UI.identification: [{ position: 530 }]
+  PurchasingDocumentItem;
+
+  @UI.lineItem:       [{ position: 540 }]
+  @UI.identification: [{ position: 540 }]
+  PurchaseOrderQty;
+
+  @UI.lineItem:       [{ position: 550 }]
+  @UI.identification: [{ position: 550 }]
+  BuM;
+
+  //  @UI.lineItem:       [{ position: 560 }]
+  //  @UI.identification: [{ position: 560 }]
+  //  @UI.hidden: true
+  //  PurchasingDocumentPriceUnit;
+
+  @UI.lineItem:       [{ position: 570 }]
+  @UI.identification: [{ position: 570 }]
+  Supplier;
+
+  @UI.lineItem:       [{ position: 580 }]
+  @UI.identification: [{ position: 580 }]
+  BusinessPartnerName;
+
+  @UI.lineItem:       [{ position: 590 }]
+  @UI.identification: [{ position: 590 }]
+  GSTIN;
+
+  @EndUserText.label: 'Supplier Pan Number'
+  @UI.lineItem:       [{ position: 600 }]
+  @UI.identification: [{ position: 600 }]
+  SupplierPANNumber;
+
+  @EndUserText.label: 'Supplier State'
+  @UI.lineItem:       [{ position: 610 }]
+  @UI.identification: [{ position: 610 }]
+  SupplierState;
+
+  @UI.lineItem:       [{ position: 620 }]
+  @UI.identification: [{ position: 620 }]
+  LegalForm;
+
+  @UI.lineItem:       [{ position: 630 }]
+  @UI.identification: [{ position: 630 }]
+  LegalFormDescription;
+
+  @UI.lineItem:       [{ position: 640 }]
+  @UI.identification: [{ position: 640 }]
+  BusinessPartnerType;
+
+  @UI.lineItem:       [{ position: 650 }]
+  @UI.identification: [{ position: 650 }]
+  BusinessPartnerTypeDesc;
+
+  @UI.lineItem:       [{ position: 660 }]
+  @UI.identification: [{ position: 660 }]
+  MinorityGroup;
+
+  @EndUserText.label: 'MSME Number'
+  @UI.lineItem:       [{ position: 670 }]
+  @UI.identification: [{ position: 670 }]
+  MSMENumber;
+
+  @EndUserText.label: 'Payment Term'
+  @UI.lineItem:       [{ position: 680 }]
+  @UI.identification: [{ position: 680 }]
+  PaymentTerm;
+  
+  @EndUserText.label: 'Payment Due Date'
+  @UI.lineItem:       [{ position: 690 }]
+  @UI.identification: [{ position: 690 }]
+  PaymentDueDate;
+
+}

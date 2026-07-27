@@ -1,0 +1,43 @@
+@Metadata.layer: #CORE
+@UI.headerInfo:{
+    typeName: 'GST Tax Doc Types and Conditions',
+    typeNamePlural: 'GST Tax Doc Types and Conditions'
+  }
+annotate entity ZC_GST_DOC_COND with
+{
+
+  @UI.facet: [
+
+  {
+      id : 'Header',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'GST Tax Doc Types and Conditions',
+      position: 10
+   }
+
+  ]
+
+  @UI.lineItem:       [{ position: 10, importance: #HIGH }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  Srno;
+
+  @UI.lineItem:       [{ position: 20, importance: #HIGH }]
+  @UI.selectionField: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  txt2;
+
+  @UI.lineItem:       [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  Ktosl;
+
+  @UI.lineItem:       [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  koart;
+
+  @UI.lineItem:       [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  col;  
+
+}

@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Purchase-GST Tax Report",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Purchase-GST Tax Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zmirogsttaxreport"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_0F973C89B7DA3BFDED36DE597BA32AE20DFA806B_TM",
+    "semanticObject": "zmiro_gsttax_report",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_0F973C89B7DA3BFDED36DE597BA32AE20DFA806B_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Purchase-GST Tax Report",
+        "subtitle": "Purchase-GST Tax Report"
+      }
+    }
+  ]
+}

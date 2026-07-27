@@ -1,0 +1,146 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName:       'GST Tax Report',
+  typeNamePlural: 'GST Tax Reports'
+}
+annotate entity ZC_GSTTAX_DATA_NEW with
+{
+  @UI.facet: [{
+    id:       'Header',
+    purpose:  #STANDARD,
+    type:     #IDENTIFICATION_REFERENCE,
+    label:    'GST Tax Report',
+    position: 10
+  }]
+
+  // Standard UI annotations
+  @UI.lineItem:       [{ position: 10, importance: #HIGH }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  CompanyCode;
+
+  @UI.lineItem:       [{ position: 20, importance: #HIGH }]
+  @UI.selectionField: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  FiscalYear;
+
+  @UI.lineItem:       [{ position: 30, importance: #HIGH }]
+  @UI.selectionField: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  AccountingDocument;
+
+  @UI.lineItem:       [{ position: 40 }]
+  @UI.selectionField: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  TaxItem;
+
+  @UI.lineItem:       [{ position: 50, importance: #HIGH }]
+  @UI.selectionField: [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  Branch;
+
+  @UI.lineItem:       [{ position: 60, importance: #HIGH }]
+  @UI.selectionField: [{ position: 60 }]
+  @UI.identification: [{ position: 60 }]
+  AccountingDocumentCreationDate;
+
+  @UI.lineItem:       [{ position: 70, importance: #HIGH }]
+  @UI.selectionField: [{ position: 70 }]
+  @UI.identification: [{ position: 70 }]
+  AccountingDocumentType;
+
+  @UI.lineItem:       [{ position: 80, importance: #HIGH }]
+  @UI.selectionField: [{ position: 80 }]
+  @UI.identification: [{ position: 80 }]
+  PostingDate;
+
+  @UI.lineItem:       [{ position: 90 }]
+  @UI.selectionField: [{ position: 90 }]
+  @UI.identification: [{ position: 90 }]
+  AccountingDocumentHeaderText;
+
+  @UI.lineItem:       [{ position: 100 }]
+  @UI.selectionField: [{ position: 100 }]
+  @UI.identification: [{ position: 100 }]
+  DocumentReferenceID;
+
+  @UI.lineItem:       [{ position: 110 }]
+  @UI.selectionField: [{ position: 110 }]
+  @UI.identification: [{ position: 110 }]
+  TaxCode;
+
+  @UI.lineItem:       [{ position: 120 }]
+  @UI.selectionField: [{ position: 120 }]
+  @UI.identification: [{ position: 120 }]
+  TaxBaseAmountInCoCodeCrcy;
+
+  @UI.lineItem:       [{ position: 130 }]
+  @UI.selectionField: [{ position: 130 }]
+  @UI.identification: [{ position: 130 }]
+  CompanyCodeCurrency;
+
+  @UI.lineItem:       [{ position: 140 }]
+  @UI.selectionField: [{ position: 140 }]
+  @UI.identification: [{ position: 140 }]
+  TaxAmountInCoCodeCrcy;
+
+  @UI.lineItem:       [{ position: 150 }]
+  @UI.selectionField: [{ position: 150 }]
+  @UI.identification: [{ position: 150 }]
+  TransactionTypeDetermination;
+
+  @UI.lineItem:       [{ position: 160 }]
+  @UI.selectionField: [{ position: 160 }]
+  @UI.identification: [{ position: 160 }]
+  Material;
+
+  @UI.lineItem:       [{ position: 170 }]
+  @UI.selectionField: [{ position: 170 }]
+  @UI.identification: [{ position: 170 }]
+  ReferenceDocumentItem;
+
+  @UI.lineItem:       [{ position: 180 }]
+  @UI.selectionField: [{ position: 180 }]
+  @UI.identification: [{ position: 180 }]
+  Supplier;
+
+  @UI.lineItem:       [{ position: 190 }]
+  @UI.selectionField: [{ position: 190 }]
+  @UI.identification: [{ position: 190 }]
+  AccountingDocCreatedByUser;
+
+  @UI.lineItem:       [{ position: 200, importance: #HIGH  }]
+  @UI.selectionField: [{ position: 200 }]
+  @UI.identification: [{ position: 200 }]
+  CreationDate;
+
+  @UI.lineItem:       [{ position: 210 }]
+  @UI.selectionField: [{ position: 210 }]
+  @UI.identification: [{ position: 210 }]
+  Plant;
+
+  @UI.lineItem:       [{ position: 220 }]
+  @UI.selectionField: [{ position: 220 }]
+  @UI.identification: [{ position: 220 }]
+  AccountingDocumentType_a;
+
+  @UI.lineItem:       [{ position: 230 }]
+  @UI.selectionField: [{ position: 230 }]
+  @UI.identification: [{ position: 230 }]
+  ProfitCenter;
+
+  @UI.lineItem:       [{ position: 240 }]
+  @UI.selectionField: [{ position: 240 }]
+  @UI.identification: [{ position: 240 }]
+  PurchasingDocument;
+
+  @UI.lineItem:       [{ position: 250 }]
+  @UI.selectionField: [{ position: 250 }]
+  @UI.identification: [{ position: 250 }]
+  PurchasingDocumentItem;
+
+  @UI.lineItem:       [{ position: 260 }]
+  @UI.selectionField: [{ position: 260 }]
+  @UI.identification: [{ position: 260 }]
+  ReferenceDocument;
+}

@@ -1,0 +1,85 @@
+managed implementation in class zbp_i_miro_gsttaxdata unique;
+strict ( 2 );
+
+define behavior for ZI_MIRO_GSTTAXDATA //alias <alias_name>
+persistent table zi_miro_gsttaxdata
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //  create;
+  //  update;
+  //  delete;
+  field ( readonly ) CompanyCode, FiscalYear, AccountingDocument, AccountingDocumentItem,
+
+  Branch,
+
+  TaxLedgerName,
+  TaxAmount,
+  CompanyCodeCurrency,
+  AssignmentReference,
+  BusinessPlace,
+  DocumentDate,
+  VoucherType,
+  ReferenceDoc,
+  TaxBaseAmount,
+  PostingDate,
+  TaxCode,
+  BuM,
+  gstin,
+  HSN_SAC,
+  ItemText,
+  Material,
+  Plant,
+  ProductNumber,
+  ProfitCenter,
+  PurchaseOrderQty,
+  PurchasingDocument,
+  PurchasingDocumentItem,
+  PurchasingDocumentPriceUnit,
+  Supplier,
+  BusinessPartnerName,
+  DocumentReferenceID,
+  AccountingDocumentHeaderText,
+  BusinessPlaceDescription,
+  TaxCodeName,
+  LegalForm,
+  LegalFormDescription,
+  BusinessPartnerType,
+  BusinessPartnerTypeDesc,
+  MinorityGroup,
+
+// Added by omkar
+
+  Month1,
+  SupplierInvoiceNumber,
+  SupplierPANNumber,
+  SupplierInvoiceDate,
+  PaymentDueDate,
+  IGSTTaxAmt,
+  CGSTTaxAmt,
+  SGSTTaxAmt,
+  RCM_IGST,
+  RCM_CGST,
+  RCM_SGST,
+  Ineligible_IGST,
+  Ineligible_CGST,
+  Ineligible_SGST,
+  WT_TaxBasicValue,
+  WT_SectionCode,
+  WT_TaxValue,
+  Packing,
+  UnplannedCost,
+  Discount,
+  FreightAmt,
+  RoundoffAmt,
+  Total_Excl_ITC,
+  Total_Reverse,
+  Total_Ineligible_ITC,
+  NetAmount,
+  PaymentTerm,
+  SupplierState,
+  MSMENumber
+
+  ;
+}

@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "GST Tax Conditions",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "GST Tax Conditions"
+  },
+  "ui5AppDetails": {
+    "appId": "zgstcond.zgstcond"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_1CBD813999F6E6889FCB1E4C3C6A9E657EF217B2_TM",
+    "semanticObject": "zgst_cond",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_1CBD813999F6E6889FCB1E4C3C6A9E657EF217B2_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "GST Tax Conditions",
+        "subtitle": "Tax Conditions"
+      }
+    }
+  ]
+}

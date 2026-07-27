@@ -1,0 +1,30 @@
+managed implementation in class zbp_c_root_gsttax_data unique;
+strict ( 2 );
+
+define behavior for ZC_ROOT_GSTTAX_DATA //alias <alias_name>
+persistent table zc_root_gsttax_data
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  field ( readonly ) CompanyCode, AccountingDocument, FiscalYear, BusinessPlace,
+  DocHeaderText,
+  JournalEntryDate,
+  JournalEntryType,
+  PostingDate,
+  Reference,
+  Product,
+  HSN,
+  Supplier,
+  GST_NO,
+  CompanyCodeCurrency,
+  VendorAmount,
+  RoundoffAmt,
+  Inventory_PurchaseAmt,
+  FreightAmt,
+  CGSTTaxAmt,
+  SGSTTaxAmt,
+  IGSTTaxAmt,
+  CustomAmt;
+
+}

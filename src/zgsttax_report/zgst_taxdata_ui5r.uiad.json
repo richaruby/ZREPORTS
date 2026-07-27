@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "GST Tax Report",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "GST Tax Report"
+  },
+  "ui5AppDetails": {
+    "appId": "zgsttaxdata"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_97100B8F9A0E607AC06782C62B9401A9B7EAF3F6_TM",
+    "semanticObject": "zgst_taxdata",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_97100B8F9A0E607AC06782C62B9401A9B7EAF3F6_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "GST Tax Report",
+        "subtitle": "GST Tax"
+      }
+    }
+  ]
+}
